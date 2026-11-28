@@ -142,7 +142,7 @@ export default function ExperienciaEnlacesPage() {
         data-webild-section-id="HeroExperiencia-1"
         data-section="hero-experiencia"
       >
-        <section className="relative bg-gradient-to-b from-slate-50 via-white to-slate-50/40 py-16 sm:py-24 border-b border-slate-200/60 overflow-hidden">
+        <section className="relative bg-gradient-to-b from-slate-50 via-white to-slate-50/40 py-12 sm:py-16 border-b border-slate-200/60 overflow-hidden">
           <div className="mx-auto w-[var(--container)]">
             <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#1B3A7A]/15 bg-[#1B3A7A]/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1B3A7A]">
@@ -150,20 +150,20 @@ export default function ExperienciaEnlacesPage() {
                 EXPERIENCIA ENLACES
               </span>
 
-              <h1 className="mt-6 font-['Montserrat'] font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.18] tracking-tight">
-                <span className="text-[#1B3A7A]">No solo estudias en línea. </span>
-                <span className="text-[#F4B400]">Vives una nueva forma de aprender</span>
+              <h1 className="mt-5 font-['Montserrat'] font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.18] tracking-tight text-center">
+                <span className="block text-[#1B3A7A]">Vive una nueva forma de aprender</span>
+                <span className="block text-[#F4B400]">y de transformar tu vida.</span>
               </h1>
 
-              <p className="mt-6 font-['Inter'] text-base sm:text-xl text-slate-600 leading-relaxed max-w-3xl">
-                Descubre una experiencia educativa que combina tecnología, docentes comprometidos, flexibilidad y acompañamiento humano para que puedas seguir creciendo sin detener tu vida.
+              <p className="mt-5 font-['Inter'] text-base sm:text-xl text-slate-600 leading-relaxed max-w-3xl">
+                Descubre una experiencia educativa que combina innovación, vocación docente, flexibilidad y acompañamiento humano. Una educación que se adapta a tu vida y te inspira a seguir creciendo.
               </p>
             </div>
 
             {/* Espacio Protagonista para Video Institucional */}
             <div
               ref={videoContainerRef}
-              className="mt-12 sm:mt-16 relative mx-auto w-full max-w-5xl rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-[#0F2755] shadow-2xl overflow-hidden group"
+              className="mt-8 sm:mt-10 relative mx-auto w-full max-w-5xl rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-[#0F2755] shadow-2xl overflow-hidden group"
             >
               <div className="relative aspect-video w-full bg-slate-950 flex items-center justify-center">
                 <video
