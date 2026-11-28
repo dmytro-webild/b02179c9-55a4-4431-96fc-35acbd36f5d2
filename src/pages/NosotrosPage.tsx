@@ -1,9 +1,94 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { GraduationCap, BookOpen, Award, Handshake, X, ZoomIn, RefreshCw, Lightbulb, Heart, TrendingUp } from "lucide-react";
+import { GraduationCap, BookOpen, Award, Handshake, X, ZoomIn, RefreshCw, Lightbulb, Heart, TrendingUp, Volume2, VolumeX } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
+
+function NosotrosHeroVideo({ videoSrc }: { videoSrc: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    video.muted = isMuted;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video
+              .play()
+              .then(() => setIsLoaded(true))
+              .catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isMuted]);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      const nextMuted = !isMuted;
+      videoRef.current.muted = nextMuted;
+      setIsMuted(nextMuted);
+    }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative w-full max-w-sm sm:max-w-md lg:max-w-[360px] xl:max-w-[380px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-200/80 flex items-center justify-center group"
+    >
+      <video
+        ref={videoRef}
+        src={videoSrc}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onLoadedData={() => setIsLoaded(true)}
+        className={`w-full h-full object-cover block border-0 p-0 m-0 outline-none transition-opacity duration-700 ${
+          isLoaded ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      <button
+        type="button"
+        onClick={toggleMute}
+        aria-label={isMuted ? "Activar sonido" : "Silenciar sonido"}
+        className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 flex items-center gap-2 bg-[#0F2755]/85 hover:bg-[#0F2755] text-white text-xs font-semibold px-4 py-2.5 rounded-full backdrop-blur-md border border-white/20 transition-all duration-200 cursor-pointer shadow-lg hover:scale-105"
+      >
+        {isMuted ? (
+          <>
+            <VolumeX className="size-4 text-[#F4B400]" />
+            <span>Activar sonido</span>
+          </>
+        ) : (
+          <>
+            <Volume2 className="size-4 text-[#F4B400]" />
+            <span>Silenciar</span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
 
 export default function NosotrosPage() {
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
@@ -138,37 +223,19 @@ export default function NosotrosPage() {
   return (
     <div className="bg-white min-h-screen text-[#0F2755]">
       {/* Editorial Portada / Hero Section */}
-      <section className="relative bg-white py-12 sm:py-16 lg:py-24 border-b border-slate-100 overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-center">
+      <section className="relative bg-white py-12 sm:py-16 lg:py-20 border-b border-slate-100 overflow-hidden min-h-[560px] flex items-center">
         {/* Subtle background glow accents */}
         <div className="pointer-events-none absolute -top-24 -left-24 size-96 rounded-full bg-[#1B3A7A]/5 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 size-96 rounded-full bg-[#F4B400]/5 blur-3xl" />
 
-        {/* Right Half Photography - 50% screen width, 100% height, flush to right edge */}
-        <div className="w-full lg:w-1/2 lg:absolute lg:inset-y-0 lg:right-0 h-[360px] sm:h-[460px] lg:h-full relative overflow-hidden order-first lg:order-last">
-          <MotionMedia
-            src="https://storage.googleapis.com/webild/users/user_3KviWw22IHbUwhmRoxf95hIHXdW/uploaded-1794963104796-efo7w95q.jpg"
-            alt="Fotografía institucional real de ENLACES"
-            className="size-full object-cover object-[center_top]"
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-          />
-
-          {/* Left horizontal soft gradient fade for seamless transition to white background */}
-          <div className="absolute inset-y-0 left-0 w-3/4 sm:w-3/5 lg:w-2/3 bg-gradient-to-r from-white via-white/80 via-white/30 to-transparent pointer-events-none" />
-
-          {/* Bottom gradient fade for mobile layout integration */}
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/90 to-transparent lg:hidden pointer-events-none" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-[var(--container)] px-4 sm:px-6 py-4 lg:py-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="relative z-10 mx-auto w-[var(--container)] px-4 sm:px-6 lg:px-8 py-4 lg:py-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
             {/* Left Column: Text Content */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="lg:col-span-7 xl:col-span-6 flex flex-col items-start max-w-2xl lg:max-w-none"
+              className="lg:col-span-7 xl:col-span-7 flex flex-col items-start max-w-2xl lg:max-w-none"
             >
               {/* Top Tag */}
               <div className="inline-flex items-center gap-2 rounded-full border border-[#1B3A7A]/20 bg-[#1B3A7A]/5 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#1B3A7A]">
@@ -206,6 +273,16 @@ export default function NosotrosPage() {
                   Conoce nuestros programas
                 </Link>
               </div>
+            </motion.div>
+
+            {/* Right Column: Institutional Video */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+              className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-center w-full"
+            >
+              <NosotrosHeroVideo videoSrc="https://res.cloudinary.com/r58dzn6z/video/upload/v1795903346/POR_QUE_ENLACES.mp4" />
             </motion.div>
           </div>
         </div>
