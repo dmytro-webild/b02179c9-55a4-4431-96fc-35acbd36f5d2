@@ -150,7 +150,7 @@ export default function ExperienciaEnlacesPage() {
                 EXPERIENCIA ENLACES
               </span>
 
-              <h1 className="mt-5 font-['Montserrat'] font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.18] tracking-tight text-center">
+              <h1 className="mt-6 font-['Montserrat'] font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.18] tracking-tight text-center">
                 <span className="block text-[#1B3A7A]">Vive una nueva forma de aprender</span>
                 <span className="block text-[#F4B400]">y de transformar tu vida.</span>
               </h1>
