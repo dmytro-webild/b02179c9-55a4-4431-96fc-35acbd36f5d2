@@ -13,7 +13,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import MetricsTrayCounters from "@/components/sections/metrics/MetricsTrayCounters";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import ProfesionalismoVocacionSection from "@/components/sections/about/ProfesionalismoVocacionSection";
 
 const FORO_HEADER_IMAGE_SRC =
@@ -289,67 +288,6 @@ export default function ExperienciaEnlacesPage() {
               label: "Acompañamiento académico",
               description: "Asesoría personalizada y seguimiento docente continuo durante toda tu carrera.",
               icon: "UserCheck"
-            }
-          ]}
-        />
-      </div>
-
-      {/* Testimonials Spotlight Carousel */}
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Testimonios"
-          title="Historias de éxito de nuestros egresados"
-          items={[
-            {
-              company: "Bachillerato General",
-              quote: "ENLACES me permitió concluir mi bachillerato mientras mantenía mi empleo a tiempo completo. La atención de los asesores y la flexibilidad me ayudaron a cumplir este compromiso.",
-              name: "María González",
-              role: "Egresada de Bachillerato",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-business-woman-smiling-camera-after-drinking-cup-coffee-sitting-desk-business-office-late-night_482257-5183.jpg",
-              stats: [
-                {
-                  label: "Índice de aprobación",
-                  value: "99%"
-                },
-                {
-                  label: "Egresados",
-                  value: "12,000+"
-                }
-              ]
-            },
-            {
-              company: "Licenciatura Ejecutiva",
-              quote: "Acreditar mis conocimientos laborales me dio el impulso necesario para obtener el ascenso que buscaba. El acompañamiento docente fue excepcional durante todo el programa.",
-              name: "Roberto Silva",
-              role: "Egresado de Licenciatura",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-businessman-speaking-phone_23-2147787724.jpg",
-              stats: [
-                {
-                  label: "Egresados",
-                  value: "12,000+"
-                },
-                {
-                  label: "Modalidad",
-                  value: "Flexible"
-                }
-              ]
-            },
-            {
-              company: "Posgrado y Maestría",
-              quote: "La modalidad flexible me permitió estudiar una maestría sin desatender a mi familia. Recomiendo ENLACES a cualquier profesional que busque seguir superándose.",
-              name: "Carmen Delgado",
-              role: "Egresada de Posgrado",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-female-executive-studying-report-black-folder_1098-20730.jpg",
-              stats: [
-                {
-                  label: "Acompañamiento",
-                  value: "Docente"
-                },
-                {
-                  label: "Validez oficial",
-                  value: "Garantizada"
-                }
-              ]
             }
           ]}
         />
