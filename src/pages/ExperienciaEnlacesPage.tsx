@@ -99,12 +99,12 @@ export default function ExperienciaEnlacesPage() {
               <div className="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white shadow-2xl overflow-hidden">
                 <img
                   src={FORO_HEADER_IMAGE_SRC}
-                  alt="Representación conceptual de nuestros foros académicos"
+                  alt="Nuestra visión de la enseñanza en línea"
                   className="w-full h-auto block object-contain"
                 />
               </div>
               <p className="mt-3 text-center text-xs sm:text-sm text-slate-500 font-['Inter']">
-                Representación conceptual de nuestros foros académicos
+                Nuestra visión de la enseñanza en línea
               </p>
             </div>
           </div>
