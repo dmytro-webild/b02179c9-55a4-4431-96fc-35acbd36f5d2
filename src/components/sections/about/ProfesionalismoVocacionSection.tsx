@@ -8,46 +8,55 @@ const TEACHER_VIDEOS = [
     id: 1,
     title: "Seguridad de la información",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923715/Seguridad_de_la_informacio%CC%81n.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923715/Seguridad_de_la_informacio%CC%81n.jpg",
   },
   {
     id: 2,
     title: "César Test",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923708/Cesar_test_LQ.mov",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923708/Cesar_test_LQ.jpg",
   },
   {
     id: 3,
     title: "Regla de oro 50/30/20",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923715/Regla_de_oro_503020.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923715/Regla_de_oro_503020.jpg",
   },
   {
     id: 4,
     title: "Clínica de habilidades blandas",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923973/Clinica-habilidades-blandas-optimizado.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923973/Clinica-habilidades-blandas-optimizado.jpg",
   },
   {
     id: 5,
     title: "ChatGPT en lo jurídico",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923712/Chat_GPT_en_lo_juridico.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923712/Chat_GPT_en_lo_juridico.jpg",
   },
   {
     id: 6,
     title: "Salud financiera",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923713/Salud_financiera.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923713/Salud_financiera.jpg",
   },
   {
     id: 7,
     title: "IA en derecho",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923726/IA_en_derecho.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923726/IA_en_derecho.jpg",
   },
   {
     id: 8,
     title: "Habilidades blandas",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923726/Habilidades-blandas-editado.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923726/Habilidades-blandas-editado.jpg",
   },
   {
     id: 9,
     title: "Gestión del tiempo",
     src: "https://res.cloudinary.com/r58dzn6z/video/upload/v1795923974/Gestion-del-tiempo-optimizado.mp4",
+    poster: "https://res.cloudinary.com/r58dzn6z/video/upload/so_1/v1795923974/Gestion-del-tiempo-optimizado.jpg",
   },
 ];
 
@@ -140,6 +149,7 @@ export default function ProfesionalismoVocacionSection() {
                           videoRefs.current[index] = el;
                         }}
                         src={video.src}
+                        poster={video.poster}
                         controls
                         playsInline
                         autoPlay={false}
