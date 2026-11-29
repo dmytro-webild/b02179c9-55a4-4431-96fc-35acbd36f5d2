@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   MapPin,
@@ -7,10 +6,6 @@ import {
   Heart,
   Sliders,
   GraduationCap,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
   Video,
   History,
   UserCheck,
@@ -24,8 +19,8 @@ import {
 import MetricsTrayCounters from "@/components/sections/metrics/MetricsTrayCounters";
 import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 
-const DEFAULT_VIDEO_SRC =
-  "https://res.cloudinary.com/r58dzn6z/video/upload/v1794975513/VENTAJAS_EDUCACION_EN_LINEA_COMPRIMIDO_16MB.mp4";
+const FORO_HEADER_IMAGE_SRC =
+  "https://storage.googleapis.com/webild/users/user_3KviWw22IHbUwhmRoxf95hIHXdW/uploaded-1795921086119-o85kojb3.png";
 
 const FORO_PHOTO_SRC =
   "https://storage.googleapis.com/webild/users/user_3KviWw22IHbUwhmRoxf95hIHXdW/uploaded-1794968305968-uuaos5p0.jpg";
@@ -33,67 +28,6 @@ const CLASE_FRAGMENT_SRC =
   "https://storage.googleapis.com/webild/users/user_3KviWw22IHbUwhmRoxf95hIHXdW/uploaded-1794963104796-efo7w95q.jpg";
 
 export default function ExperienciaEnlacesPage() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const videoContainerRef = useRef<HTMLDivElement>(null);
-
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const container = videoContainerRef.current;
-    if (!video || !container) return;
-
-    video.muted = isMuted;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video
-              .play()
-              .then(() => {
-                setIsPlaying(true);
-              })
-              .catch(() => setIsPlaying(false));
-          } else {
-            video.pause();
-            setIsPlaying(false);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(container);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [isMuted]);
-
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        videoRef.current
-          .play()
-          .then(() => setIsPlaying(true))
-          .catch(() => {});
-      }
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      const nextMuted = !isMuted;
-      videoRef.current.muted = nextMuted;
-      setIsMuted(nextMuted);
-    }
-  };
-
   const ventajas = [
     {
       icon: MapPin,
@@ -160,52 +94,18 @@ export default function ExperienciaEnlacesPage() {
               </p>
             </div>
 
-            {/* Espacio Protagonista para Video Institucional */}
-            <div
-              ref={videoContainerRef}
-              className="mt-8 sm:mt-10 relative mx-auto w-full max-w-5xl rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-[#0F2755] shadow-2xl overflow-hidden group"
-            >
-              <div className="relative aspect-video w-full bg-slate-950 flex items-center justify-center">
-                <video
-                  ref={videoRef}
-                  src={DEFAULT_VIDEO_SRC}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
+            {/* Espacio Protagonista para Imagen de Foros Académicos */}
+            <div className="mt-8 sm:mt-10 mx-auto w-full max-w-5xl flex flex-col items-center">
+              <div className="w-full rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white shadow-2xl overflow-hidden">
+                <img
+                  src={FORO_HEADER_IMAGE_SRC}
+                  alt="Representación conceptual de nuestros foros académicos"
+                  className="w-full h-auto block object-contain"
                 />
-
-                {/* Overhead Badge label indicating video area */}
-                <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 flex items-center gap-2 rounded-full bg-slate-900/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 text-xs font-semibold text-white">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F4B400] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F4B400]" />
-                  </span>
-                  Video Institucional ENLACES
-                </div>
-
-                {/* Custom Video Controls overlay */}
-                <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 flex items-center gap-2">
-                  <button
-                    onClick={togglePlay}
-                    type="button"
-                    aria-label={isPlaying ? "Pausar video" : "Reproducir video"}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-all cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="size-4" /> : <Play className="size-4 ml-0.5" />}
-                  </button>
-
-                  <button
-                    onClick={toggleMute}
-                    type="button"
-                    aria-label={isMuted ? "Activar sonido" : "Silenciar sonido"}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-all cursor-pointer"
-                  >
-                    {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-                  </button>
-                </div>
               </div>
+              <p className="mt-3 text-center text-xs sm:text-sm text-slate-500 font-['Inter']">
+                Representación conceptual de nuestros foros académicos
+              </p>
             </div>
           </div>
         </section>
